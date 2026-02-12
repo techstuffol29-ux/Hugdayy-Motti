@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Hug Day | Mottii ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- RESET & VARIABLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff4d6d;
+            --secondary-color: #ff8fa3;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --text-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fad0c4, #a18cd1);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-color);
+            position: relative;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hearts-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            bottom: -100px;
+            color: rgba(255, 255, 255, 0.4);
+            animation: floatUp 12s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #2c2c54;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        .heart-beat {
+            font-size: 80px;
+            color: var(--primary-color);
+            animation: heartbeat 1.2s infinite;
+        }
+
+        .loading-text {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 450px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            display: none;
+            animation: popIn 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #ff4d6d;
+        }
+
+        p {
+            font-size: 0.92rem;
+            line-height: 1.5;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #000000 !important;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+            border: none;
+            padding: 10px 25px;
+            color: white;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 2px solid white;
+        }
+
+        .final-img {
+            width: 100%;
+            max-height: 250px;
+            object-fit: contain;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: white;
+            z-index: 100;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/pinczg.mp3" type="audio/mp3">
+    </audio>
+
+    <div id="loader">
+        <div class="heart-beat"><i class="fas fa-heart"></i></div>
+        <div class="loading-text">Loading Love...</div>
+    </div>
+
+    <div class="hearts-bg" id="hearts-container"></div>
+
+    <div id="music-control" onclick="toggleMusic()">
+        <i class="fas fa-music"></i>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="step active" id="step1">
+            <h1>Heyy love Mottii 💓</h1>
+            <p>Every hug is a silent I love you.</p>
+            <div style="font-size: 50px; margin-bottom: 20px;">💌</div>
+            <button class="btn" onclick="nextStep(2)">Tap to Open</button>
+        </div>
+
+        <div class="step" id="step2">
+            <h1>Safe Haven</h1>
+            <p>“My arms will always be your safest place!!” I want to shield u from anything that could ever hurt u. I want to be the man you run to when something feels wrong. I want to be ur comfort when you’re overwhelmed, ur strength when u feel weak, and ur peace when the world feels too loud.</p>
+            <div style="font-size: 50px; margin-bottom: 10px; color: #ff4d6d;">
+                <i class="fas fa-shield-heart"></i>
+            </div>
+            <button class="btn" onclick="nextStep(3)">See Memories</button>
+        </div>
+
+        <div class="step" id="step3">
+            <h1>My Happy Place</h1>
+            <div class="gallery-grid">
+                <img src="https://i.postimg.cc/Y0VkMCKj/IMG-20260212-222032-993.jpg" alt="Memory 1" class="gallery-img">
+                <img src="https://i.postimg.cc/N0YtgnVN/IMG-20260212-222035-954.jpg" alt="Memory 2" class="gallery-img">
+                <img src="https://i.postimg.cc/kgNrhc4v/IMG-20260212-222038-641.jpg" alt="Memory 3" class="gallery-img">
+                <img src="https://i.postimg.cc/wjkqsHDw/IMG-20260212-222040-998.jpg" alt="Memory 4" class="gallery-img">
+            </div>
+            <p>Your hugs are my happy place. Never knew a hug could feel like home.</p>
+            <button class="btn" onclick="nextStep(4)">Continue</button>
+        </div>
+
+        <div class="step" id="step4">
+            <h1>My Comfort</h1>
+            <p>Whenever loneliness wraps around me or stress starts to weigh heavily on my heart I close my eyes and go back to that one hug we shared. The way u held me so close so safely as if the whole world had paused just for us. Us movement pe every bit of sadness, all the exhaustion jo I carried simply melted away.</p>
+            <div style="font-size: 40px; margin-bottom: 15px;">🫂</div>
+            <button class="btn" onclick="nextStep(5)">Read More</button>
+        </div>
+
+        <div class="step" id="step5">
+            <h1>My Peace</h1>
+            <p>There was something magical about that embrace ur warmth, ur heartbeat, the way everything felt calm and right. For those few seconds nothing else mattered. No worries no noise no fears. It was just u and me and I felt like I was in heaven. In that hug I didn’t just feel love i felt peace I’ve never felt anywhere else.</p>
+            <div style="font-size: 40px; margin-bottom: 15px; animation: heartbeat 1.5s infinite;">💓</div>
+            <button class="btn" onclick="nextStep(6)">The Surprise</button>
+        </div>
+
+        <div class="step" id="step6">
+            <h1>Happy Hug Day,<br>Motiii ❤️</h1>
+            <img src="https://i.postimg.cc/j2V0FkzZ/Sending-Hugs-Hug-Coming-Your-Way-GIF-Sending-Hugs-Hug-Coming-Your-Way-Cat-Discover-Share-GIFs(.gif" alt="Hug Day GIF" class="final-img">
+            <p>Sending you a virtual hug that never ends!<br>I Love You! <br> I wish I had held you one last time before…….</p>
+        </div>
+    </div>
+
+    <div class="signature">Made by RAKESH</div>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('loader').style.display = 'none';
+                    document.getElementById('mainContainer').style.display = 'block';
+                    createHearts();
+                }, 1000);
+            }, 2000);
+        });
+
+        function nextStep(stepNumber) {
+            const steps = document.querySelectorAll('.step');
+            steps.forEach(step => step.classList.remove('active'));
+
+            const target = document.getElementById('step' + stepNumber);
+            if(target) {
+                target.classList.add('active');
+            }
+
+            const audio = document.getElementById('bgMusic');
+            if (stepNumber === 2 && audio.paused) {
+                audio.play().catch(e => console.log("Audio play blocked"));
+                document.getElementById('music-control').style.display = 'flex';
+            }
+
+            if (stepNumber === 6) {
+                launchConfetti();
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const icon = document.querySelector('#music-control i');
+            if (audio.paused) {
+                audio.play();
+                icon.className = 'fas fa-music';
+            } else {
+                audio.pause();
+                icon.className = 'fas fa-volume-mute';
+            }
+        }
+
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            for (let i = 0; i < 15; i++) {
+                let heart = document.createElement('i');
+                heart.classList.add('fas', 'fa-heart', 'heart-float');
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 5 + 6) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+            }
+        }
+
+        function launchConfetti() {
+            const colors = ['#ff4d6d', '#ff9a9e', '#ffffff'];
+            for(let i=0; i<50; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.top = '-10px';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.width = '8px';
+                conf.style.height = '8px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.zIndex = '1000';
+                conf.style.borderRadius = '50%';
+                conf.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                document.body.appendChild(conf);
+            }
+        }
+    </script>
+    <style>
+        @keyframes fall {
+            to { transform: translateY(100vh); opacity: 0; }
+        }
+    </style>
+</body>
+</html>
